@@ -37,14 +37,16 @@ public class ItemDoPedido {
     }
 
     public ItemDoPedido(Pedido pedido, Produto produto, Integer quantidade, double preco) {
+        this.id = new ItemDoPedidoPK();
         this.pedido = pedido;
         this.produto = produto;
         this.quantidade = quantidade;
         this.preco = preco;
-        this.id = new ItemDoPedidoPK();
+        this.id.setPedidoId(pedido.getId()); 
+        this.id.setProdutoId(produto.getId());
     }
 
-    public double getSubTotal() {
+    public Double getSubTotal() {
         return preco * quantidade;
     }
 

@@ -12,6 +12,18 @@ public class ItemDoPedidoPK implements Serializable {
     private Long produtoId;
 
     // getters e setters
+    public Long getPedidoId() {
+        return pedidoId;
+    }
+    public void setPedidoId(Long pedidoId) {
+        this.pedidoId = pedidoId;
+    }
+    public Long getProdutoId() {
+        return produtoId;
+    }
+    public void setProdutoId(Long produtoId) {
+        this.produtoId = produtoId;
+    }
 
     @Override
     public boolean equals(Object o) {

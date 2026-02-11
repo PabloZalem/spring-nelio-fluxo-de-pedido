@@ -4,6 +4,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.pedido.pedidos.entities.Usuario;
 
-public interface ClienteRepository extends JpaRepository<Usuario, Long> {
-    
+public interface ClienteRepository extends JpaRepository<Usuario, Long> {  
+
 }

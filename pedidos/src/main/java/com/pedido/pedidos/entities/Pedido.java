@@ -24,7 +24,7 @@ public class Pedido {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(columnDefinition = "TIMESTAMP WITHOUT TIME ZONE")
+    @Column
     private Instant momento;
 
     @Enumerated(EnumType.STRING)
@@ -40,40 +40,56 @@ public class Pedido {
     // Construtores
     public Pedido() {
     }
+
     public Pedido(Long id, Instant momento, StatusDoPedido status) {
         this.id = id;
         this.momento = momento;
         this.status = status;
     }
 
+    public Double getTotal() {
+        return itens.stream()
+            .mapToDouble(ItemDoPedido::getSubTotal)
+            .sum();
+    }
+
     // Getters e Setters
     public Long getId() {
         return id;
     }
+
     public void setId(Long id) {
         this.id = id;
     }
+
     public Instant getMomento() {
         return momento;
     }
+
     public void setMomento(Instant momento) {
         this.momento = momento;
     }
+
     public StatusDoPedido getStatus() {
         return status;
     }
+
     public void setStatus(StatusDoPedido status) {
         this.status = status;
     }
+
     public void setItens(List<ItemDoPedido> itens) {
         this.itens = itens;
     }
+
     public List<ItemDoPedido> getItens() {
         return itens;
     }
+
     public Usuario getCliente() {
         return cliente;
     }
+
     public void setCliente(Usuario cliente) {
         this.cliente = cliente;
     }
